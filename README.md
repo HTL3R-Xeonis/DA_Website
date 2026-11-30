@@ -5,6 +5,7 @@ Kompakte Landingpage fuer die HTL 3 Rennweg Diplomarbeit **Xeonis**.
 ## Inhalt
 - `index.html`: Startseite mit Hero, Projektzielen, Ergebnis, Projektstatus, Rackplan (3D) und Sponsoren
 - `team.html`: Teamvorstellung
+- `en/`: englische Fassung der drei Seiten (`en/index.html`, `en/team.html`, `en/impressum-kontakt.html`), gleicher Aufbau, gleiche CSS-/JS-/Bild-Dateien über `../`. Der Umschalter `DE`/`EN` steht in der Navigation jeder Seite, es gibt keine automatische Weiterleitung nach Browser-Sprache. Die Seiten tragen `<html lang="en" data-base="../">`: `js/stats.js` und `js/rack.js` wählen daran Sprache und Pfad (Zahlen- und Datumsformat, Rollen und Beschriftungen des Racks stehen in `DEVICES` als `role_en`, `count_en`, `name_en`). Das Impressum ist rechtlich in der deutschen Fassung maßgeblich, die englische weist darauf hin. Wer einen Text ändert, ändert ihn in beiden Fassungen. `hreflang`-Verweise stehen in allen sechs Seiten und in `sitemap.xml`; das Vorschaubild `assets/og-image.png` ist für beide Sprachen dasselbe
 - `impressum-kontakt.html`: Impressum und Kontakt
 - `css/style.css`: Gesamtes Styling (inkl. responsive Regeln)
 - `js/main.js`: Mobile Navigation + Reveal-Animation

@@ -8,6 +8,8 @@
     if (!stage || !rack || !list) return;
 
     const layout = rack.closest('.rack-layout');
+    /* Sprache der Seite: Rollen, Stückzahlen und Beschriftungen gibt es deutsch (Standard) und englisch */
+    const EN = document.documentElement.lang === 'en';
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* Rack-Maße in mm: Standard-Rack 600 x 1000, vordere und hintere Montageschienen je 45 mm von der Kante */
@@ -44,7 +46,9 @@
             id: 'vnx-dae',
             name: 'EMC VNX DAE',
             role: 'Speicher-Erweiterung',
+            role_en: 'Storage expansion',
             count: '4 Stück',
+            count_en: '4 pcs',
             depth: 360,
             ranges: [[37, 35], [34, 32], [31, 29], [11, 9]]
         },
@@ -52,11 +56,13 @@
             id: 'vnx-dpe',
             name: 'EMC VNX5200 DPE',
             role: 'Speicher-Controller',
+            role_en: 'Storage controller',
             count: '2 Stück',
+            count_en: '2 pcs',
             depth: 610,
             ranges: [[28, 26], [14, 12]]
         },
-        { id: 'blende', name: 'Rack-Blende', role: 'Blende', depth: 20, ranges: [[24, 24]] },
+        { id: 'blende', name: 'Rack-Blende', name_en: 'Rack blanking panel', role: 'Blende', role_en: 'Blanking panel', depth: 20, ranges: [[24, 24]] },
         {
             id: 'dl385',
             name: 'HP ProLiant DL385 G7',
@@ -75,6 +81,7 @@
             id: 'powervault',
             name: 'Dell PowerVault',
             role: 'Disk-Gehäuse, 5 Schubladen',
+            role_en: 'Disk enclosure, 5 drawers',
             depth: 820,
             ranges: [[19, 15]]
         },
@@ -83,6 +90,7 @@
             name: 'Cisco UCS 6248UP',
             role: 'Fabric Interconnect',
             count: '2 Stück',
+            count_en: '2 pcs',
             depth: 760,
             ranges: [[8, 8], [7, 7]]
         },
@@ -90,10 +98,15 @@
             id: 'ucs-chassis',
             name: 'Cisco UCS 5108',
             role: 'Blade-Chassis, 8 Server',
+            role_en: 'Blade chassis, 8 servers',
             depth: 810,
             ranges: [[6, 1]]
         }
     ];
+
+    function textOf(device, key) {
+        return (EN && device[key + '_en']) || device[key];
+    }
 
     function heLabel(range) {
         return range[0] === range[1] ? '' + range[0] : range[1] + '–' + range[0];
@@ -126,13 +139,13 @@
 
         const text = el('span');
         const name = el('span', 'rack-item-name');
-        name.textContent = device.name;
+        name.textContent = textOf(device, 'name');
         const meta = el('span', 'rack-item-meta');
-        meta.textContent = device.role;
+        meta.textContent = textOf(device, 'role');
         text.append(name, meta);
 
         const badge = el('span', 'rack-item-he');
-        badge.textContent = (device.count ? device.count + ' · ' : '') + 'HE ' + device.ranges.map(heLabel).join(', ');
+        badge.textContent = (device.count ? textOf(device, 'count') + ' · ' : '') + (EN ? 'U ' : 'HE ') + device.ranges.map(heLabel).join(', ');
 
         button.append(text, badge);
         li.appendChild(button);
@@ -209,7 +222,7 @@
                     const face = el('button', 'dev-' + side);
                     face.type = 'button';
                     face.tabIndex = -1;
-                    face.setAttribute('aria-label', device.name + ' auswählen');
+                    face.setAttribute('aria-label', EN ? 'Select ' + textOf(device, 'name') : device.name + ' auswählen');
                     face.addEventListener('click', () => {
                         if (dragMoved) return;
                         select(device.id, false);

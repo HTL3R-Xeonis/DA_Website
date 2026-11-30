@@ -6,12 +6,16 @@
     if (!grid) return;
     const hardware = document.getElementById('hwGrid');
 
+    /* Sprache und Pfad zur Wurzel kommen von der Seite: <html lang="en" data-base="../"> */
+    const LOCALE = document.documentElement.lang === 'en' ? 'en-GB' : 'de-AT';
+    const BASE = document.documentElement.getAttribute('data-base') || '';
+
     const COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#a855f7', '#ef4444', '#64748b'];
-    const number = new Intl.NumberFormat('de-AT');
+    const number = new Intl.NumberFormat(LOCALE);
 
     /* Hardware: von Hand gepflegt (data/hardware.json); nicht eingetragene Zahlen (null) bleiben ausgeblendet */
     if (hardware) {
-        fetch('data/hardware.json', { cache: 'no-cache' })
+        fetch(BASE + 'data/hardware.json', { cache: 'no-cache' })
             .then((response) => (response.ok ? response.json() : Promise.reject(new Error('keine Daten'))))
             .then((data) => {
                 hardware.querySelectorAll('[data-hw]').forEach((node) => {
@@ -19,7 +23,7 @@
                     if (typeof value !== 'number') return;
                     const text =
                         node.dataset.hw === 'storage_tb'
-                            ? new Intl.NumberFormat('de-AT', { maximumFractionDigits: 1 }).format(value)
+                            ? new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 }).format(value)
                             : number.format(value);
                     /* *_plus = Untergrenze, wird mit „+“ gezeigt */
                     node.textContent = text + (data[node.dataset.hw + '_plus'] === true ? '+' : '');
@@ -29,7 +33,7 @@
             .catch(() => {});
     }
 
-    fetch('data/github-stats.json', { cache: 'no-cache' })
+    fetch(BASE + 'data/github-stats.json', { cache: 'no-cache' })
         .then((response) => {
             if (!response.ok) throw new Error('keine Daten');
             return response.json();
@@ -66,7 +70,7 @@
             if (stamp && data.generated_at) {
                 const date = new Date(data.generated_at);
                 if (!Number.isNaN(date.getTime())) {
-                    stamp.textContent = date.toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                    stamp.textContent = date.toLocaleDateString(LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric' });
                 }
             }
         })

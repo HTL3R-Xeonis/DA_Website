@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://xeonis.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xeonis.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xeonis.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xeonis.dev/"/>
+  </url>
+  <url>
+    <loc>https://xeonis.dev/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xeonis.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xeonis.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xeonis.dev/"/>
+  </url>
+  <url>
+    <loc>https://xeonis.dev/team.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xeonis.dev/team.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xeonis.dev/en/team.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xeonis.dev/team.html"/>
+  </url>
+  <url>
+    <loc>https://xeonis.dev/en/team.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xeonis.dev/team.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xeonis.dev/en/team.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xeonis.dev/team.html"/>
+  </url>
+  <url>
+    <loc>https://xeonis.dev/impressum-kontakt.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xeonis.dev/impressum-kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xeonis.dev/en/impressum-kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xeonis.dev/impressum-kontakt.html"/>
+  </url>
+  <url>
+    <loc>https://xeonis.dev/en/impressum-kontakt.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://xeonis.dev/impressum-kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xeonis.dev/en/impressum-kontakt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xeonis.dev/impressum-kontakt.html"/>
+  </url>
+</urlset>
