@@ -518,12 +518,24 @@
 @media (max-width: 920px) {
     .rack-layout {
         --rack-h: min(62vh, 560px);
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
     }
 
     .rack-viewer {
         position: static;
+    }
+}
+
+/* schmale Bildschirme: die Angabe der Höheneinheiten rutscht unter den Namen, statt die Seite zu verbreitern */
+@media (max-width: 560px) {
+    .rack-item > button {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+
+    .rack-item-he {
+        flex: 0 1 auto;
     }
 }
 
