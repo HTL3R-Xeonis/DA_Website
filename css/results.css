@@ -152,3 +152,68 @@
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* Zuordnung Bereich -> Komponente */
+.bento-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.5rem;
+    margin-top: 1.1rem;
+    font-size: 0.85rem;
+}
+
+.bento-tags__label {
+    color: var(--text-tertiary);
+}
+
+.tag {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+}
+
+.tag:hover {
+    background: var(--surface-strong);
+}
+
+/* Screenshots: nebeneinander, seitlich scrollbar */
+.shots {
+    --shot-h: clamp(240px, 36vw, 420px);
+    --shots-pad: max(1.5rem, calc((100% - var(--max-width)) / 2));
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    padding: 0.5rem var(--shots-pad) 1.25rem;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--shots-pad);
+    scrollbar-width: thin;
+}
+
+.shot {
+    flex: 0 0 auto;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.shot img {
+    height: var(--shot-h);
+    width: auto;
+    max-width: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-soft);
+    background: var(--bg-elevated);
+}
+
+.shot figcaption {
+    width: 0;
+    min-width: 100%;
+    margin-top: 0.8rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}

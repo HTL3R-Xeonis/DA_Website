@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Xeonis | HTL 3 Rennweg Diploma Project</title>
     <meta name="description" content="Xeonis is a diploma project of the HTL 3 Rennweg, a Higher Technical College in Vienna: we plan, build and test virtual network topologies automatically. Virtualisation meets automation.">
-    <link rel="stylesheet" href="../css/style.css?v=3">
+    <link rel="stylesheet" href="../css/style.css?v=4">
     <link rel="stylesheet" href="../css/rack.css?v=1">
-    <link rel="stylesheet" href="../css/results.css?v=1">
+    <link rel="stylesheet" href="../css/results.css?v=2">
     <link rel="canonical" href="https://xeonis.dev/en/">
     <link rel="alternate" hreflang="de" href="https://xeonis.dev/">
     <link rel="alternate" hreflang="en" href="https://xeonis.dev/en/">
@@ -31,9 +31,10 @@
     <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
     <nav class="navbar container">
-        <a href="index.html" class="logo" aria-label="Home page">
+        <a href="index.html" class="logo" aria-label="Xeonis – home page">
            Xeonis
         </a>
 
@@ -59,20 +60,18 @@
     </nav>
 </header>
 
-<main>
+<main id="main">
     <section class="hero">
         <div class="container hero-inner reveal">
             <img class="hero-logo" id="heroLogo" src="../assets/logo_xeonis_v4_light.svg" data-logo-dark="../assets/logo_xeonis_v4_light.svg" data-logo-light="../assets/logo_xeonis_v2.svg" alt="Xeonis Logo">
             <p class="eyebrow">HTL 3 Rennweg diploma project 2026/27</p>
             <h1>Virtualisation meets automation.</h1>
             <p class="hero-text">
-                After four years of classes at the HTL Rennweg, a Higher Technical College in Vienna, we want to show what we have learned in that time. We want to connect many areas of IT and networking to show what is possible, even within a school setting.
-            </p>
-            <p class="hero-text">
-                The foundation of our diploma project is the hardware in the school's server room, where our team runs a rack.
+                We plan, build and test virtual network topologies automatically, on hardware from the school's server room.
             </p>
             <div class="hero-actions">
-                <a href="team.html" class="btn btn-primary">View the team</a>
+                <a href="#ergebnis" class="btn btn-primary">View the result</a>
+                <a href="https://github.com/HTL3R-Xeonis" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">On GitHub</a>
             </div>
             <div class="status-pill">
                 <span class="status-dot"></span>
@@ -87,6 +86,12 @@
             <div class="goals__head reveal">
                 <p class="eyebrow">Project goals</p>
                 <h2>What Xeonis is meant to achieve</h2>
+                <p class="goals__intro">
+                    After four years of classes at the HTL Rennweg, a Higher Technical College in Vienna, we want to show what we have learned in that time. We want to connect many areas of IT and networking to show what is possible, even within a school setting.
+                </p>
+                <p class="goals__intro">
+                    The foundation of our diploma project is the hardware in the school's server room, where our team runs a rack.
+                </p>
                 <p class="goals__intro">
                     Of course, plenty of hardware alone does not make a project.
                 </p>
@@ -140,6 +145,7 @@
                     <p class="bento-text">
                         Our centrepiece: it automatically creates virtual network topologies from a configuration file.
                     </p>
+                    <p class="bento-tags"><span class="bento-tags__label">Implemented in</span> <a class="tag" href="https://github.com/HTL3R-Xeonis/TopologyBuilder/tree/Mjonyr" target="_blank" rel="noopener noreferrer">Mjonyr</a> <a class="tag" href="https://github.com/HTL3R-Xeonis/Igdrasyl" target="_blank" rel="noopener noreferrer">Igdrasyl</a></p>
                 </li>
 
                 <li class="bento-card reveal">
@@ -148,6 +154,7 @@
                     <p class="bento-text">
                         Our own REST APIs provide the available ESXi and GNS3 templates centrally and connect the LLM. The TopologyBuilder uses them at runtime.
                     </p>
+                    <p class="bento-tags"><span class="bento-tags__label">Implemented in</span> <a class="tag" href="https://github.com/HTL3R-Xeonis/Hugyn-and-Munyn" target="_blank" rel="noopener noreferrer">Hugyn and Munyn</a></p>
                 </li>
 
 
@@ -157,6 +164,7 @@
                     <p class="bento-text">
                         Evaluated security tools such as Batfish or Lynis check the network devices, Linux systems and firewalls of the topologies automatically and summarise the findings in a report.
                     </p>
+                    <p class="bento-tags"><span class="bento-tags__label">Implemented in</span> <a class="tag" href="https://github.com/HTL3R-Xeonis/SecurityPipeline" target="_blank" rel="noopener noreferrer">SecurityPipeline</a></p>
                 </li>
 
                 <li class="bento-card reveal">
@@ -165,6 +173,7 @@
                     <p class="bento-text">
                         A locally hosted LLM service converts written descriptions of a topology into a suitable configuration data format.
                     </p>
+                    <p class="bento-tags"><span class="bento-tags__label">Implemented in</span> <a class="tag" href="https://github.com/HTL3R-Xeonis/Mimyr" target="_blank" rel="noopener noreferrer">Mimyr</a></p>
                 </li>
 
             </ol>
@@ -200,6 +209,42 @@
             <p class="result-actions reveal">
                 <a class="btn btn-primary" href="https://github.com/HTL3R-Xeonis" target="_blank" rel="noopener noreferrer">See everything on GitHub</a>
             </p>
+        </div>
+    </section>
+
+    <section class="section" id="einblick">
+        <div class="container">
+            <div class="section-heading reveal">
+                <p class="eyebrow">Preview</p>
+                <h2>The Igdrasyl interface</h2>
+                <p class="goals__intro">Design, build and manage in one web interface. Scroll sideways for more pictures.</p>
+            </div>
+        </div>
+        <div class="shots" tabindex="0" role="region" aria-label="Screenshots of Igdrasyl, scrollable sideways">
+                <figure class="shot">
+                    <img src="../assets/ui/igdrasyl-01-editor.png" width="1909" height="749" alt="Igdrasyl topology editor: device templates on the left, a topology of routers, firewalls, switches and end devices in the middle, the node list with status on the right.">
+                    <figcaption>Topology editor: templates, topology and node status in one place.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="../assets/ui/igdrasyl-02-host-picker.png" width="1881" height="773" alt="Ginnungagap start page with the list of hosts and the buttons Settings, Project and Delete, below them the areas for designing a topology, generating one with a language model and designing a host." loading="lazy" decoding="async">
+                    <figcaption>Host picker with a project per host, design and generation below.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="../assets/ui/igdrasyl-03-host-settings.png" width="838" height="661" alt="Dialog with the settings of a host; at the bottom the results of the connection test to ESXi and the template services, both reachable." loading="lazy" decoding="async">
+                    <figcaption>Host settings with connection test.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="../assets/ui/igdrasyl-04-create-host.png" width="838" height="668" alt="Dialog for creating a host with fields such as generation retries, incremental deploy, Telnet options and snapshot expiry." loading="lazy" decoding="async">
+                    <figcaption>Designing and configuring a new host.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="../assets/ui/igdrasyl-05-admin-users.png" width="1248" height="767" alt="Igdrasyl admin panel, Users page: accounts with role, allowed hosts and last sign-in, with the form for adding a user below." loading="lazy" decoding="async">
+                    <figcaption>Admin panel: users, roles and allowed hosts.</figcaption>
+                </figure>
+                <figure class="shot">
+                    <img src="../assets/ui/igdrasyl-06-audit-log.png" width="1259" height="751" alt="Igdrasyl admin panel, Audit log page: table with time, event, user and details, with filters and CSV export; some entries are blurred." loading="lazy" decoding="async">
+                    <figcaption>Audit log: filterable and exportable as CSV. Some entries are blurred.</figcaption>
+                </figure>
         </div>
     </section>
 
@@ -263,13 +308,13 @@
             <div class="sponsor-logos">
                 <figure class="sponsor-logo reveal">
                     <a href="https://www.printshop-landstrasse.at" target="_blank" rel="noopener noreferrer" aria-label="Go to the website of Printshop Landstraße">
-                        <img width="400" height="114" src="../assets/logo_printshop_landstr.webp" alt="Printshop Landstraße">
+                        <img loading="lazy" decoding="async" width="400" height="114" src="../assets/logo_printshop_landstr.webp" alt="Printshop Landstraße">
                     </a>
                 </figure>
 
                 <figure class="sponsor-logo reveal">
                     <a href="https://www.limesoda.com" target="_blank" rel="noopener noreferrer" aria-label="Go to the website of LimeSoda">
-                        <img width="1032" height="302" src="../assets/logo_limesoda.jpg" alt="LimeSoda">
+                        <img loading="lazy" decoding="async" width="1032" height="302" src="../assets/logo_limesoda.jpg" alt="LimeSoda">
                     </a>
                 </figure>
             </div>

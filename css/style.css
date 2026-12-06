@@ -7,7 +7,7 @@
     --border-soft: rgba(255, 255, 255, 0.06);
     --text: #f5f5f7;
     --text-secondary: #a1a1a6;
-    --text-tertiary: #6e6e73;
+    --text-tertiary: #8e8e93;
     --accent: #2997ff;
     --accent-dark: #0066cc;
     --success: #30d158;
@@ -35,7 +35,7 @@
     --border-soft: rgba(0, 0, 0, 0.07);
     --text: #1d1d1f;
     --text-secondary: #6e6e73;
-    --text-tertiary: #86868b;
+    --text-tertiary: #6e6e73;
     --accent: #0068d6;
     --accent-dark: #0054ac;
     --success: #1fa34d;
@@ -276,6 +276,7 @@ p {
     margin-top: 2.25rem;
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 0.9rem;
 }
 
@@ -303,12 +304,12 @@ p {
 }
 
 .btn-primary {
-    background: var(--accent);
+    background: var(--accent-dark);
     color: #fff;
 }
 
 .btn-primary:hover {
-    background: var(--accent-dark);
+    background: #004a94;
 }
 
 .btn-secondary {
@@ -704,6 +705,17 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
     .reveal {
         opacity: 1;
         transform: none;
@@ -831,4 +843,31 @@ p {
     align-items: center;
     gap: 3rem;
     flex-wrap: wrap;
+}
+
+/* Barrierefreiheit: Sprunglink und sichtbarer Fokus */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 200;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    background: var(--accent-dark);
+    color: #fff;
+    font-weight: 500;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 0.75rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+main:focus {
+    outline: none;
 }
