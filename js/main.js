@@ -50,3 +50,33 @@ const revealObserver = new IntersectionObserver((entries) => {
 });
 
 revealElements.forEach((element) => revealObserver.observe(element));
+
+/* Screenshot-Leiste: mit der Maus ziehen (Touch und Trackpad scrollen von selbst) */
+document.querySelectorAll('.shots').forEach((strip) => {
+    let startX = 0;
+    let startLeft = 0;
+    let dragging = false;
+
+    strip.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        dragging = true;
+        startX = event.clientX;
+        startLeft = strip.scrollLeft;
+        strip.classList.add('is-dragging');
+        strip.setPointerCapture(event.pointerId);
+    });
+
+    strip.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        strip.scrollLeft = startLeft - (event.clientX - startX);
+    });
+
+    const stop = (event) => {
+        if (!dragging) return;
+        dragging = false;
+        strip.classList.remove('is-dragging');
+        if (strip.hasPointerCapture(event.pointerId)) strip.releasePointerCapture(event.pointerId);
+    };
+    strip.addEventListener('pointerup', stop);
+    strip.addEventListener('pointercancel', stop);
+});
