@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../css/style.css?v=4">
     <link rel="stylesheet" href="../css/rack.css?v=2">
     <link rel="stylesheet" href="../css/results.css?v=2">
+    <link rel="stylesheet" href="../css/arch.css?v=2">
     <link rel="canonical" href="https://xeonis.dev/en/">
     <link rel="alternate" hreflang="de" href="https://xeonis.dev/">
     <link rel="alternate" hreflang="en" href="https://xeonis.dev/en/">
@@ -209,6 +210,52 @@
             <p class="result-actions reveal">
                 <a class="btn btn-primary" href="https://github.com/HTL3R-Xeonis" target="_blank" rel="noopener noreferrer">See everything on GitHub</a>
             </p>
+        </div>
+    </section>
+
+    <section class="section arch-section" id="aufbau">
+        <div class="container">
+            <div class="section-heading reveal">
+                <p class="eyebrow">Architecture</p>
+                <h2>The structure of Ginnungagap</h2>
+            </div>
+
+    <div class="arch-box" role="radiogroup" aria-label="Components of Ginnungagap">
+        <input type="radio" name="arch" id="a-browser" aria-label="Browser">
+        <input type="radio" name="arch" id="a-igdrasyl" checked aria-label="Igdrasyl">
+        <input type="radio" name="arch" id="a-mimyr" aria-label="Mimyr">
+        <input type="radio" name="arch" id="a-hugyn" aria-label="Hugyn and Munyn">
+        <input type="radio" name="arch" id="a-mjonyr" aria-label="Mjonyr">
+        <input type="radio" name="arch" id="a-esxi" aria-label="ESXi host">
+        <input type="radio" name="arch" id="a-gns3" aria-label="GNS3 VM">
+        <div class="arch">
+            <label class="you node n-browser" for="a-browser"><span class="you node-name">Browser</span></label>
+            <span class="link h l1" aria-hidden="true"><i class="end"></i><b>HTTPS</b></span>
+            <div class="appliance" data-label="Ginnungagap appliance">
+                <label class="node n-mimyr" for="a-mimyr"><span class="node-name">Mimyr</span><span class="node-role">drafts with a language model</span></label>
+                <span class="link v l2" aria-hidden="true"><i class="start"></i><i class="end"></i><b>Draft</b></span>
+                <label class="node n-igdrasyl" for="a-igdrasyl"><span class="node-name">Igdrasyl</span><span class="node-role">web interface</span></label>
+                <span class="link v l3" aria-hidden="true"><i class="start"></i><b>Templates</b></span>
+                <label class="node n-hugyn" for="a-hugyn"><span class="node-name">Hugyn and Munyn</span><span class="node-role">templates for ESXi and GNS3</span></label>
+                <span class="link h l4" aria-hidden="true"><i class="end"></i><b>uses</b></span>
+                <label class="node n-mjonyr" for="a-mjonyr"><span class="node-name">Mjonyr</span><span class="node-role">builds topologies</span></label>
+            </div>
+            <span class="l5" aria-hidden="true"><span class="in"></span><span class="vt"></span><span class="vb"></span><span class="ot"></span><span class="ob"></span></span>
+            <div class="targets">
+                <label class="node n-esxi" for="a-esxi"><span class="node-name">ESXi host</span><span class="node-role">virtual machines and networks</span></label>
+                <label class="node n-gns3" for="a-gns3"><span class="node-name">GNS3 VM</span><span class="node-role">routers, switches, firewalls</span></label>
+            </div>
+        </div>
+        <div class="arch-detail" aria-live="polite">
+            <div class="d d-browser"><h3>Browser</h3><p>Everything runs in the browser: design, build and manage topologies. Nothing has to be installed on your computer.</p></div>
+            <div class="d d-igdrasyl"><h3>Igdrasyl</h3><p>The web interface and gateway of the appliance. Here you design topologies, start the build, open consoles and manage hosts, users and snapshots. Igdrasyl passes jobs on to the other services.</p><a class="repo" href="https://github.com/HTL3R-Xeonis/Igdrasyl" target="_blank" rel="noopener noreferrer">Igdrasyl on GitHub</a></div>
+            <div class="d d-mimyr"><h3>Mimyr</h3><p>Turns a description in plain words into a topology draft and configuration commands for the devices. You see what Mimyr proposes and can review it before anything is sent to a device.</p><a class="repo" href="https://github.com/HTL3R-Xeonis/Mimyr" target="_blank" rel="noopener noreferrer">Mimyr on GitHub</a></div>
+            <div class="d d-hugyn"><h3>Hugyn and Munyn</h3><p>Two template services: Hugyn knows the templates for ESXi, Munyn those for GNS3. That is how Igdrasyl knows which devices and images are available.</p><a class="repo" href="https://github.com/HTL3R-Xeonis/Hugyn-and-Munyn" target="_blank" rel="noopener noreferrer">Hugyn and Munyn on GitHub</a></div>
+            <div class="d d-mjonyr"><h3>Mjonyr</h3><p>The library Igdrasyl uses for the build: it creates virtual machines and networks on the ESXi host and starts the devices in the GNS3 VM.</p><a class="repo" href="https://github.com/HTL3R-Xeonis/TopologyBuilder/tree/Mjonyr" target="_blank" rel="noopener noreferrer">Mjonyr on GitHub</a></div>
+            <div class="d d-esxi"><h3>ESXi host</h3><p>The virtual machines of the topology run here. Every link gets its own port group.</p></div>
+            <div class="d d-gns3"><h3>GNS3 VM</h3><p>The network devices of the topology run here: routers, switches and firewalls.</p></div>
+        </div>
+    </div>
         </div>
     </section>
 

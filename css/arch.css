@@ -1,0 +1,123 @@
+/* ===== Ginnungagap: interaktive Übersicht (nur HTML und CSS) ===== */
+.arch-box { position: relative; }
+.arch-box > input { position: absolute; width: 1px; height: 1px; margin: -1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+
+.arch {
+    --line: color-mix(in srgb, var(--text) 28%, transparent);
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) 4rem minmax(0, 3fr) 3.5rem minmax(0, 1fr);
+    align-items: stretch;
+}
+.arch .node {
+    display: block;
+    padding: 1.05rem 1.2rem;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    cursor: pointer;
+    text-align: left;
+    opacity: 0.55;
+    transition: opacity 0.3s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+.arch .node:hover { border-color: var(--border); opacity: 1; }
+.arch .node-name { display: block; color: var(--text); font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; }
+.arch .node-role:not(:empty) { display: block; margin-top: 0.15rem; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.35; }
+
+.arch .you { align-self: center; }
+.arch .to-appliance, .arch .to-targets { position: relative; align-self: stretch; }
+.arch .appliance {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr);
+    grid-template-rows: 1fr 3.2rem 1fr 3.2rem 1fr;
+    padding: 3rem 1.4rem 1.4rem;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+}
+.arch .appliance::before {
+    content: attr(data-label);
+    position: absolute; top: 1.1rem; left: 1.4rem;
+    color: var(--text-tertiary); font-size: 0.8rem; font-weight: 590; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.arch .n-mimyr { grid-column: 1; grid-row: 1; }
+.arch .n-igdrasyl { grid-column: 1; grid-row: 3; }
+.arch .n-hugyn { grid-column: 1; grid-row: 5; }
+.arch .n-mjonyr { grid-column: 3; grid-row: 3; }
+.arch .targets { display: grid; grid-template-rows: 1fr 1fr; align-items: center; gap: 1rem; padding-top: 1.6rem; }
+
+/* Verbindungen */
+.arch .link { position: relative; display: block; }
+.arch .link::before { content: ""; position: absolute; background: var(--line); transition: background-color 0.25s ease; }
+.arch .link i { position: absolute; width: 0; height: 0; border: 5px solid transparent; }
+.arch .link b { position: absolute; color: var(--text-tertiary); font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
+.arch .link.h::before { left: 0; right: 0; top: calc(50% - 1px); height: 2px; }
+.arch .link.v::before { top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; }
+.arch .link.h b { left: 50%; top: calc(50% - 1.35rem); transform: translateX(-50%); }
+.arch .link.v b { left: calc(50% + 0.7rem); top: 50%; transform: translateY(-50%); }
+.arch .link.h i.end { right: 0; top: calc(50% - 5px); border-left: 9px solid var(--line); border-right: 0; }
+.arch .link.h i.start { left: 0; top: calc(50% - 5px); border-right: 9px solid var(--line); border-left: 0; }
+.arch .link.v i.end { bottom: 0; left: calc(50% - 5px); border-top: 9px solid var(--line); border-bottom: 0; }
+.arch .link.v i.start { top: 0; left: calc(50% - 5px); border-bottom: 9px solid var(--line); border-top: 0; }
+.arch .l1 { align-self: center; height: 2rem; }
+.arch .l2 { grid-column: 1; grid-row: 2; }
+.arch .l3 { grid-column: 1; grid-row: 4; }
+.arch .l4 { grid-column: 2; grid-row: 3; align-self: center; height: 2rem; }
+
+.arch .l5 { position: relative; }
+.arch .l5 span { position: absolute; background: var(--line); transition: background-color 0.25s ease; }
+.arch .l5 .in { left: -1.4rem; width: calc(50% + 1.4rem); top: calc(50% + 0.8rem - 1px); height: 2px; }
+.arch .l5 .vt { left: calc(50% - 1px); width: 2px; top: calc(25% + 0.8rem); height: 25%; }
+.arch .l5 .vb { left: calc(50% - 1px); width: 2px; top: calc(50% + 0.8rem); height: 25%; }
+.arch .l5 .ot { left: 50%; right: 0; top: calc(25% + 0.8rem - 1px); height: 2px; }
+.arch .l5 .ob { left: 50%; right: 0; top: calc(75% + 0.8rem - 1px); height: 2px; }
+.arch .l5 .ot::after, .arch .l5 .ob::after { content: ""; position: absolute; right: 0; top: -4px; border: 5px solid transparent; border-left: 9px solid var(--line); border-right: 0; }
+
+/* Auswahl */
+.arch-detail { text-align: center; margin-top: 1.5rem; padding: 1.6rem 1.8rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); min-height: 8.5rem; }
+.arch-detail .d { display: none; }
+.arch-detail h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+.arch-detail p { max-width: 62ch; margin-inline: auto; font-size: 1rem; line-height: 1.6; }
+.arch-detail .repo { display: inline-block; margin-top: 1rem; color: var(--accent); font-weight: 500; }
+.arch-detail .repo:hover { opacity: 0.7; }
+.arch-detail .repo:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+@media (max-width: 860px) {
+    .arch-section { display: none; }
+}
+
+/* Zustand je Auswahl */
+#a-browser:checked ~ .arch-detail .d-browser { display: block; }
+#a-browser:checked ~ .arch label[for=a-browser] { border-color: var(--accent); background: var(--surface-strong); }
+#a-browser:checked ~ .arch .n-browser, #a-browser:checked ~ .arch .n-igdrasyl { opacity: 1; }
+#a-browser:checked ~ .arch .l1 { --line: var(--accent); }
+#a-browser:focus-visible ~ .arch label[for=a-browser] { outline: 3px solid var(--accent); outline-offset: 3px; }
+#a-igdrasyl:checked ~ .arch-detail .d-igdrasyl { display: block; }
+#a-igdrasyl:checked ~ .arch label[for=a-igdrasyl] { border-color: var(--accent); background: var(--surface-strong); }
+#a-igdrasyl:checked ~ .arch .n-igdrasyl, #a-igdrasyl:checked ~ .arch .n-browser, #a-igdrasyl:checked ~ .arch .n-mimyr, #a-igdrasyl:checked ~ .arch .n-hugyn, #a-igdrasyl:checked ~ .arch .n-mjonyr { opacity: 1; }
+#a-igdrasyl:checked ~ .arch .l1, #a-igdrasyl:checked ~ .arch .l2, #a-igdrasyl:checked ~ .arch .l3, #a-igdrasyl:checked ~ .arch .l4 { --line: var(--accent); }
+#a-igdrasyl:focus-visible ~ .arch label[for=a-igdrasyl] { outline: 3px solid var(--accent); outline-offset: 3px; }
+#a-mimyr:checked ~ .arch-detail .d-mimyr { display: block; }
+#a-mimyr:checked ~ .arch label[for=a-mimyr] { border-color: var(--accent); background: var(--surface-strong); }
+#a-mimyr:checked ~ .arch .n-mimyr, #a-mimyr:checked ~ .arch .n-igdrasyl { opacity: 1; }
+#a-mimyr:checked ~ .arch .l2 { --line: var(--accent); }
+#a-mimyr:focus-visible ~ .arch label[for=a-mimyr] { outline: 3px solid var(--accent); outline-offset: 3px; }
+#a-hugyn:checked ~ .arch-detail .d-hugyn { display: block; }
+#a-hugyn:checked ~ .arch label[for=a-hugyn] { border-color: var(--accent); background: var(--surface-strong); }
+#a-hugyn:checked ~ .arch .n-hugyn, #a-hugyn:checked ~ .arch .n-igdrasyl { opacity: 1; }
+#a-hugyn:checked ~ .arch .l3 { --line: var(--accent); }
+#a-hugyn:focus-visible ~ .arch label[for=a-hugyn] { outline: 3px solid var(--accent); outline-offset: 3px; }
+#a-mjonyr:checked ~ .arch-detail .d-mjonyr { display: block; }
+#a-mjonyr:checked ~ .arch label[for=a-mjonyr] { border-color: var(--accent); background: var(--surface-strong); }
+#a-mjonyr:checked ~ .arch .n-mjonyr, #a-mjonyr:checked ~ .arch .n-igdrasyl, #a-mjonyr:checked ~ .arch .n-esxi, #a-mjonyr:checked ~ .arch .n-gns3 { opacity: 1; }
+#a-mjonyr:checked ~ .arch .l4, #a-mjonyr:checked ~ .arch .l5 .in, #a-mjonyr:checked ~ .arch .l5 .vt, #a-mjonyr:checked ~ .arch .l5 .vb, #a-mjonyr:checked ~ .arch .l5 .ot, #a-mjonyr:checked ~ .arch .l5 .ob { --line: var(--accent); }
+#a-mjonyr:focus-visible ~ .arch label[for=a-mjonyr] { outline: 3px solid var(--accent); outline-offset: 3px; }
+#a-esxi:checked ~ .arch-detail .d-esxi { display: block; }
+#a-esxi:checked ~ .arch label[for=a-esxi] { border-color: var(--accent); background: var(--surface-strong); }
+#a-esxi:checked ~ .arch .n-esxi, #a-esxi:checked ~ .arch .n-mjonyr { opacity: 1; }
+#a-esxi:checked ~ .arch .l5 .in, #a-esxi:checked ~ .arch .l5 .vt, #a-esxi:checked ~ .arch .l5 .ot { --line: var(--accent); }
+#a-esxi:focus-visible ~ .arch label[for=a-esxi] { outline: 3px solid var(--accent); outline-offset: 3px; }
+#a-gns3:checked ~ .arch-detail .d-gns3 { display: block; }
+#a-gns3:checked ~ .arch label[for=a-gns3] { border-color: var(--accent); background: var(--surface-strong); }
+#a-gns3:checked ~ .arch .n-gns3, #a-gns3:checked ~ .arch .n-mjonyr { opacity: 1; }
+#a-gns3:checked ~ .arch .l5 .in, #a-gns3:checked ~ .arch .l5 .vb, #a-gns3:checked ~ .arch .l5 .ob { --line: var(--accent); }
+#a-gns3:focus-visible ~ .arch label[for=a-gns3] { outline: 3px solid var(--accent); outline-offset: 3px; }
