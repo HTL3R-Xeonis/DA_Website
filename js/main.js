@@ -51,32 +51,83 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 revealElements.forEach((element) => revealObserver.observe(element));
 
-/* Screenshot-Leiste: mit der Maus ziehen (Touch und Trackpad scrollen von selbst) */
+/* Screenshot-Leiste: wandert von rechts nach links von Bild zu Bild. Sobald jemand die Leiste
+   selbst bedient (Maus, Finger, Rad, Tastatur, Bildlaufleiste), bleibt sie stehen und läuft
+   erst nach 10 Sekunden ohne Eingabe weiter. Mit "reduzierte Bewegung" läuft sie nie von selbst. */
 document.querySelectorAll('.shots').forEach((strip) => {
-    let startX = 0;
-    let startLeft = 0;
-    let dragging = false;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches) return;
 
-    strip.addEventListener('pointerdown', (event) => {
-        if (event.pointerType !== 'mouse' || event.button !== 0) return;
-        dragging = true;
-        startX = event.clientX;
-        startLeft = strip.scrollLeft;
-        strip.classList.add('is-dragging');
-        strip.setPointerCapture(event.pointerId);
-    });
+    const STEP = 5000;
+    const IDLE = 10000;
+    const en = document.documentElement.lang === 'en';
+    let timer = null;
+    let busyTimer = null;
+    let busy = false;
+    let lastUser = 0;
+    let visible = false;
+    let hovering = false;
+    let focused = false;
+    let off = false;
 
-    strip.addEventListener('pointermove', (event) => {
-        if (!dragging) return;
-        strip.scrollLeft = startLeft - (event.clientX - startX);
-    });
-
-    const stop = (event) => {
-        if (!dragging) return;
-        dragging = false;
-        strip.classList.remove('is-dragging');
-        if (strip.hasPointerCapture(event.pointerId)) strip.releasePointerCapture(event.pointerId);
+    const wrap = document.createElement('div');
+    wrap.className = 'shots-controls';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'shots-toggle';
+    toggle.setAttribute('aria-pressed', 'false');
+    const label = () => {
+        toggle.textContent = off ? (en ? 'Play' : 'Abspielen') : 'Pause';
+        toggle.setAttribute('aria-pressed', String(off));
     };
-    strip.addEventListener('pointerup', stop);
-    strip.addEventListener('pointercancel', stop);
+    label();
+    wrap.appendChild(toggle);
+    strip.insertAdjacentElement('afterend', wrap);
+
+    const items = () => Array.from(strip.querySelectorAll('.shot'));
+    const padLeft = () => parseFloat(getComputedStyle(strip).scrollPaddingLeft) || 0;
+    const canRun = () => !off && visible && !document.hidden && !hovering && !focused;
+
+    function schedule(delay) {
+        clearTimeout(timer);
+        if (canRun()) timer = setTimeout(tick, delay);
+    }
+
+    function tick() {
+        if (!canRun()) return;
+        const wait = IDLE - (Date.now() - lastUser);
+        if (wait > 0) { schedule(wait + 50); return; }
+        const base = padLeft();
+        const lefts = items().map((item) => item.offsetLeft - base);
+        const here = lefts.reduce((best, left, i) => (Math.abs(left - strip.scrollLeft) < Math.abs(lefts[best] - strip.scrollLeft) ? i : best), 0);
+        const next = (here + 1) % lefts.length;
+        const max = strip.scrollWidth - strip.clientWidth;
+        busy = true;
+        clearTimeout(busyTimer);
+        busyTimer = setTimeout(() => { busy = false; }, next === 0 ? 2000 : 1100);
+        strip.scrollTo({ left: Math.max(0, Math.min(lefts[next], max)), behavior: 'smooth' });
+        schedule(STEP);
+    }
+
+    function user() {
+        lastUser = Date.now();
+        schedule(IDLE + 50);
+    }
+
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((name) => strip.addEventListener(name, user, { passive: true }));
+    strip.addEventListener('scroll', () => { if (!busy) user(); }, { passive: true });
+    strip.addEventListener('mouseenter', () => { hovering = true; clearTimeout(timer); });
+    strip.addEventListener('mouseleave', () => { hovering = false; user(); });
+    strip.addEventListener('focusin', () => { focused = true; clearTimeout(timer); });
+    strip.addEventListener('focusout', () => { focused = false; user(); });
+    toggle.addEventListener('click', () => {
+        off = !off;
+        label();
+        if (off) clearTimeout(timer); else { lastUser = 0; schedule(STEP); }
+    });
+    document.addEventListener('visibilitychange', () => schedule(STEP));
+    new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) schedule(STEP); else clearTimeout(timer);
+    }, { threshold: 0.3 }).observe(strip);
 });

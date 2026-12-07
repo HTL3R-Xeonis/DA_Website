@@ -7,6 +7,7 @@
     <title>Impressum & Kontakt | Xeonis</title>
     <meta name="description" content="Impressum und Kontakt zur Diplomarbeit Xeonis der HTL 3 Rennweg.">
     <link rel="stylesheet" href="css/style.css?v=4">
+    <link rel="stylesheet" href="css/contact.css?v=2">
     <link rel="canonical" href="https://xeonis.dev/impressum-kontakt.html">
     <link rel="alternate" hreflang="de" href="https://xeonis.dev/impressum-kontakt.html">
     <link rel="alternate" hreflang="en" href="https://xeonis.dev/en/impressum-kontakt.html">
@@ -58,50 +59,46 @@
     </nav>
 </header>
 
-<main id="main">
-    <section class="page-hero section">
+<main id="main" class="contact-page">
+    <section class="page-hero contact-hero section">
         <div class="container reveal">
-            <p class="eyebrow">Kontaktmöglichkeiten & Impressum</p>
+            <p class="eyebrow">Kontakt, Impressum &amp; Datenschutz</p>
             <h1>Wie Sie uns erreichen</h1>
+            <nav class="contact-jump" aria-label="Kontakt, Impressum & Datenschutz"><a href="#kontakt">Kontakt</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></nav>
         </div>
     </section>
 
     <section class="section contact-section">
-        <div class="container contact-grid">
-            <div class="contact-card reveal">
-                <h2>Kontakt</h2>
-                <p>Bei Fragen oder anderen Anliegen bezüglich unserer Diplomarbeit bitten wir um eine E-Mail an:</p>
-                <div class="email-links">
-                    <a class="email-link" href="mailto:projekt@xeonis.dev">projekt@xeonis.dev</a>
-                </div>
+        <div class="container">
+            <div class="contact-pair">
+                <section class="contact-card reveal" id="kontakt" aria-labelledby="h-kontakt">
+                    <h2 id="h-kontakt">Kontakt</h2>
+                    <p class="contact-lead">Bei Fragen oder anderen Anliegen bezüglich unserer Diplomarbeit bitten wir um eine E-Mail an:</p>
+                    <p class="contact-address"><a href="mailto:projekt@xeonis.dev">projekt@xeonis.dev</a></p>
+                    <div class="contact-actions">
+                        <a class="btn btn-primary" href="mailto:projekt@xeonis.dev">E-Mail schreiben</a>
+                        <a class="btn btn-secondary" href="https://github.com/HTL3R-Xeonis" target="_blank" rel="noopener noreferrer">Code auf GitHub</a>
+                    </div>
+                    <p class="contact-lead" style="margin-top:1.4rem">Den Code der Komponenten finden Sie auf GitHub.</p>
+                </section>
+
+                <section class="contact-card reveal" id="impressum" aria-labelledby="h-impressum">
+                    <h2 id="h-impressum">Impressum</h2>
+                    <dl class="facts"><dt>Projekt</dt><dd>Xeonis</dd><dt>Schule</dt><dd>HTL 3 Rennweg</dd><dt>Adresse</dt><dd>Rennweg 89b, 1030 Wien</dd><dt>E-Mail</dt><dd><a href="mailto:impressum@xeonis.dev">impressum@xeonis.dev</a></dd><dt>Betreuer</dt><dd>Bernhard Nickel, Faik Nushi, Michael Bischl</dd><dt>Projektteam</dt><dd>Niklas Spandl, Christopher Kühberger, Valerie Hofbauer, Leon Eiböck, Klaus Lindermann</dd></dl>
+                </section>
             </div>
 
-            <div class="contact-card reveal">
-                <aside class="impressum-box reveal">
-                    <h2>Impressum</h2>
-                    <p><strong>Projekt:</strong> Xeonis</p>
-                    <p><strong>Schule:</strong> HTL 3 Rennweg</p>
-                    <p><strong>Adresse:</strong> Rennweg 89b, 1030 Wien</p>
-                    <p><strong>E-Mail:</strong> impressum@xeonis.dev</p>
-                    <p><strong>Betreuer:</strong> Bernhard Nickel, Faik Nushi, Michael Bischl</p>
-                    <p><strong>Projektteam:</strong> Niklas Spandl, Christopher Kühberger, Valerie Hofbauer, Leon
-                        Eiböck, Klaus Lindermann</p>
+            <section class="contact-card reveal" aria-labelledby="h-notice">
+                <h2 id="h-notice">Hinweis</h2>
+                <p class="notice-text">Diese Website wurde im Rahmen einer Diplomarbeit an der HTL 3 Rennweg erstellt und dient ausschließlich der Dokumentation und Präsentation des Projekts. Alle Inhalte (Texte, Bilder, Grafiken, Quellcode und sonstige Medien) wurden mit größtmöglicher Sorgfalt erstellt und unterliegen, sofern nicht anders gekennzeichnet, dem Urheberrecht der Autoren. Eine Verwendung oder Vervielfältigung ist nur mit ausdrücklicher Zustimmung der Urheber zulässig. Trotz sorgfältiger Prüfung wird keine Gewähr für die Richtigkeit, Vollständigkeit oder Aktualität der bereitgestellten Informationen übernommen. Für Inhalte externer Websites, auf die mittels Links verwiesen wird, sind ausschließlich deren jeweilige Betreiber verantwortlich.</p>
+            </section>
 
-                    <hr>
-
-                    <h3>Hinweis</h3>
-                    <p>
-                        Diese Website wurde im Rahmen einer Diplomarbeit an der HTL 3 Rennweg erstellt und dient
-                        ausschließlich der Dokumentation und Präsentation des Projekts. Alle Inhalte (Texte, Bilder,
-                        Grafiken, Quellcode und sonstige Medien) wurden mit größtmöglicher Sorgfalt erstellt und
-                        unterliegen, sofern nicht anders gekennzeichnet, dem Urheberrecht der Autoren. Eine Verwendung
-                        oder Vervielfältigung ist nur mit ausdrücklicher Zustimmung der Urheber zulässig. Trotz
-                        sorgfältiger Prüfung wird keine Gewähr für die Richtigkeit, Vollständigkeit oder Aktualität der
-                        bereitgestellten Informationen übernommen. Für Inhalte externer Websites, auf die mittels Links
-                        verwiesen wird, sind ausschließlich deren jeweilige Betreiber verantwortlich.
-                    </p>
-                </aside>
-            </div>
+            <section class="contact-card reveal" id="datenschutz" aria-labelledby="h-privacy">
+                <h2 id="h-privacy">Datenschutz</h2>
+                <p class="privacy-intro">Diese Website ist ein Schulprojekt. Sie setzt keine Cookies ein, nutzt keine Analyse- oder Werbedienste und lädt keine Schriften, Skripte oder Bilder von fremden Servern nach.</p>
+                <div class="privacy-grid"><div><h3>Hosting</h3><p>Die Website wird über GitHub Pages bereitgestellt (GitHub, Inc., USA). Beim Aufruf verarbeitet der Anbieter technisch notwendige Verbindungsdaten wie die IP-Adresse, um die Seite auszuliefern. Wir haben darauf keinen Zugriff. Näheres steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.</p></div><div><h3>Lokale Speicherung</h3><p>Wenn Sie das Farbschema umschalten, speichert Ihr Browser die Auswahl lokal (Eintrag „xeonis-theme“). Der Eintrag verlässt Ihr Gerät nicht und lässt sich jederzeit in den Browser-Einstellungen löschen.</p></div><div><h3>Kontaktaufnahme</h3><p>Wenn Sie uns schreiben, verwenden wir Ihre Angaben nur, um Ihre Anfrage zu beantworten.</p></div><div><h3>Externe Links</h3><p>Beim Anklicken von Links, etwa zu GitHub oder zu unseren Sponsoren, gelten die Datenschutzbestimmungen der jeweiligen Betreiber.</p></div><div><h3>Fragen zum Datenschutz</h3><p>Schreiben Sie uns an <a href="mailto:projekt@xeonis.dev">projekt@xeonis.dev</a>.</p></div></div>
+                <p class="privacy-date">Stand: Dezember 2026</p>
+            </section>
         </div>
     </section>
 </main>
@@ -116,6 +113,7 @@
             <a href="index.html">Home</a>
             <a href="team.html">Team</a>
             <a href="impressum-kontakt.html">Impressum & Kontakt</a>
+            <a href="impressum-kontakt.html#datenschutz">Datenschutz</a>
         </div>
     </div>
 </footer>

@@ -193,10 +193,6 @@
     scrollbar-width: thin;
 }
 
-.shots { cursor: grab; }
-
-.shots.is-dragging { cursor: grabbing; scroll-snap-type: none; }
-
 .shot {
     flex: 0 0 auto;
     margin: 0;
@@ -204,8 +200,6 @@
 }
 
 .shot img {
-    -webkit-user-drag: none;
-    user-select: none;
     height: var(--shot-h);
     width: auto;
     max-width: none;
@@ -223,3 +217,20 @@
     line-height: 1.5;
     color: var(--text-secondary);
 }
+
+/* Pause-Knopf der Screenshot-Leiste */
+.shots-controls { display: flex; justify-content: center; margin-top: 0.4rem; }
+
+.shots-toggle {
+    padding: 0.3rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.shots-toggle:hover { background: var(--surface-strong); color: var(--text); }

@@ -7,6 +7,7 @@
     <title>Legal notice & contact | Xeonis</title>
     <meta name="description" content="Legal notice and contact for Xeonis, the diploma project of the HTL 3 Rennweg (English translation; the German version is authoritative).">
     <link rel="stylesheet" href="../css/style.css?v=4">
+    <link rel="stylesheet" href="../css/contact.css?v=2">
     <link rel="canonical" href="https://xeonis.dev/en/impressum-kontakt.html">
     <link rel="alternate" hreflang="de" href="https://xeonis.dev/impressum-kontakt.html">
     <link rel="alternate" hreflang="en" href="https://xeonis.dev/en/impressum-kontakt.html">
@@ -58,44 +59,47 @@
     </nav>
 </header>
 
-<main id="main">
-    <section class="page-hero section">
+<main id="main" class="contact-page">
+    <section class="page-hero contact-hero section">
         <div class="container reveal">
-            <p class="eyebrow">Contact and legal notice</p>
+            <p class="eyebrow">Contact, legal notice and privacy</p>
             <h1>How to reach us</h1>
+            <nav class="contact-jump" aria-label="Contact, legal notice and privacy"><a href="#kontakt">Contact</a><a href="#impressum">Legal notice</a><a href="#datenschutz">Privacy</a></nav>
         </div>
     </section>
 
     <section class="section contact-section">
-        <div class="container contact-grid">
-            <div class="contact-card reveal">
-                <h2>Contact</h2>
-                <p>For questions or other matters concerning our diploma project, please send an e-mail to:</p>
-                <div class="email-links">
-                    <a class="email-link" href="mailto:projekt@xeonis.dev">projekt@xeonis.dev</a>
-                </div>
+        <div class="container">
+            <div class="contact-pair">
+                <section class="contact-card reveal" id="kontakt" aria-labelledby="h-kontakt">
+                    <h2 id="h-kontakt">Contact</h2>
+                    <p class="contact-lead">For questions or other matters concerning our diploma project, please send an e-mail to:</p>
+                    <p class="contact-address"><a href="mailto:projekt@xeonis.dev">projekt@xeonis.dev</a></p>
+                    <div class="contact-actions">
+                        <a class="btn btn-primary" href="mailto:projekt@xeonis.dev">Write an e-mail</a>
+                        <a class="btn btn-secondary" href="https://github.com/HTL3R-Xeonis" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+                    </div>
+                    <p class="contact-lead" style="margin-top:1.4rem">You can find the code of the components on GitHub.</p>
+                </section>
+
+                <section class="contact-card reveal" id="impressum" aria-labelledby="h-impressum">
+                    <h2 id="h-impressum">Legal notice (Impressum)</h2>
+                    <p class="notice-text"><em>This page is a courtesy translation. The <a href="../impressum-kontakt.html" hreflang="de" lang="de">German version</a> is legally authoritative.</em></p>
+                    <dl class="facts"><dt>Project</dt><dd>Xeonis</dd><dt>School</dt><dd>HTL 3 Rennweg (Higher Technical College, Vienna)</dd><dt>Address</dt><dd>Rennweg 89b, 1030 Wien</dd><dt>E-mail</dt><dd><a href="mailto:impressum@xeonis.dev">impressum@xeonis.dev</a></dd><dt>Supervisors</dt><dd>Bernhard Nickel, Faik Nushi, Michael Bischl</dd><dt>Project team</dt><dd>Niklas Spandl, Christopher Kühberger, Valerie Hofbauer, Leon Eiböck, Klaus Lindermann</dd></dl>
+                </section>
             </div>
 
-            <div class="contact-card reveal">
-                <aside class="impressum-box reveal">
-                    <h2>Legal notice (Impressum)</h2>
-                    <p><em>This page is a courtesy translation. The <a href="../impressum-kontakt.html" hreflang="de" lang="de">German version</a> is legally authoritative.</em></p>
-                    <p><strong>Project:</strong> Xeonis</p>
-                    <p><strong>School:</strong> HTL 3 Rennweg (Higher Technical College, Vienna)</p>
-                    <p><strong>Address:</strong> Rennweg 89b, 1030 Wien</p>
-                    <p><strong>E-mail:</strong> impressum@xeonis.dev</p>
-                    <p><strong>Supervisors:</strong> Bernhard Nickel, Faik Nushi, Michael Bischl</p>
-                    <p><strong>Project team:</strong> Niklas Spandl, Christopher Kühberger, Valerie Hofbauer, Leon
-                        Eiböck, Klaus Lindermann</p>
+            <section class="contact-card reveal" aria-labelledby="h-notice">
+                <h2 id="h-notice">Notice</h2>
+                <p class="notice-text">This website was created as part of a diploma project at the HTL 3 Rennweg and serves exclusively to document and present the project. All content (texts, images, graphics, source code and other media) was created with the greatest possible care and, unless marked otherwise, is protected by the copyright of the authors. Use or reproduction is only permitted with the express consent of the authors. Despite careful checking, no guarantee is given for the correctness, completeness or timeliness of the information provided. The operators of external websites that are linked to are solely responsible for their content.</p>
+            </section>
 
-                    <hr>
-
-                    <h3>Notice</h3>
-                    <p>
-                        This website was created as part of a diploma project at the HTL 3 Rennweg and serves exclusively to document and present the project. All content (texts, images, graphics, source code and other media) was created with the greatest possible care and, unless marked otherwise, is protected by the copyright of the authors. Use or reproduction is only permitted with the express consent of the authors. Despite careful checking, no guarantee is given for the correctness, completeness or timeliness of the information provided. The operators of external websites that are linked to are solely responsible for their content.
-                    </p>
-                </aside>
-            </div>
+            <section class="contact-card reveal" id="datenschutz" aria-labelledby="h-privacy">
+                <h2 id="h-privacy">Privacy</h2>
+                <p class="privacy-intro">This website is a school project. It does not use cookies or analytics or advertising services, and it does not load fonts, scripts or images from other servers.</p>
+                <div class="privacy-grid"><div><h3>Hosting</h3><p>The website is served through GitHub Pages (GitHub, Inc., USA). When you open it, the provider processes technically necessary connection data such as your IP address in order to deliver the page. We have no access to that data. More in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub’s privacy statement</a>.</p></div><div><h3>Local storage</h3><p>If you switch the colour scheme, your browser stores the choice locally (entry “xeonis-theme”). The entry does not leave your device and can be deleted at any time in the browser settings.</p></div><div><h3>Getting in touch</h3><p>If you write to us, we use your details only to answer your request.</p></div><div><h3>External links</h3><p>When you follow links, for example to GitHub or to our sponsors, the privacy policies of those operators apply.</p></div><div><h3>Questions about privacy</h3><p>Write to us at <a href="mailto:projekt@xeonis.dev">projekt@xeonis.dev</a>.</p></div></div>
+                <p class="privacy-date">As of December 2026</p>
+            </section>
         </div>
     </section>
 </main>
@@ -110,6 +114,7 @@
             <a href="index.html">Home</a>
             <a href="team.html">Team</a>
             <a href="impressum-kontakt.html">Legal notice & contact</a>
+            <a href="impressum-kontakt.html#datenschutz">Privacy</a>
         </div>
     </div>
 </footer>
