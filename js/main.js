@@ -58,9 +58,8 @@ document.querySelectorAll('.shots').forEach((strip) => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduce.matches) return;
 
-    const STEP = 5000;
+    const STEP = 2200;
     const IDLE = 10000;
-    const en = document.documentElement.lang === 'en';
     let timer = null;
     let busyTimer = null;
     let busy = false;
@@ -68,25 +67,10 @@ document.querySelectorAll('.shots').forEach((strip) => {
     let visible = false;
     let hovering = false;
     let focused = false;
-    let off = false;
-
-    const wrap = document.createElement('div');
-    wrap.className = 'shots-controls';
-    const toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'shots-toggle';
-    toggle.setAttribute('aria-pressed', 'false');
-    const label = () => {
-        toggle.textContent = off ? (en ? 'Play' : 'Abspielen') : 'Pause';
-        toggle.setAttribute('aria-pressed', String(off));
-    };
-    label();
-    wrap.appendChild(toggle);
-    strip.insertAdjacentElement('afterend', wrap);
 
     const items = () => Array.from(strip.querySelectorAll('.shot'));
     const padLeft = () => parseFloat(getComputedStyle(strip).scrollPaddingLeft) || 0;
-    const canRun = () => !off && visible && !document.hidden && !hovering && !focused;
+    const canRun = () => visible && !document.hidden && !hovering && !focused;
 
     function schedule(delay) {
         clearTimeout(timer);
@@ -97,11 +81,14 @@ document.querySelectorAll('.shots').forEach((strip) => {
         if (!canRun()) return;
         const wait = IDLE - (Date.now() - lastUser);
         if (wait > 0) { schedule(wait + 50); return; }
-        const base = padLeft();
-        const lefts = items().map((item) => item.offsetLeft - base);
-        const here = lefts.reduce((best, left, i) => (Math.abs(left - strip.scrollLeft) < Math.abs(lefts[best] - strip.scrollLeft) ? i : best), 0);
-        const next = (here + 1) % lefts.length;
+        const list = items();
+        const base = list.length ? list[0].offsetLeft : padLeft();
+        const lefts = list.map((item) => item.offsetLeft - base);
         const max = strip.scrollWidth - strip.clientWidth;
+        // nächstes Bild rechts von der aktuellen Stelle; am Ende geht es von vorn los
+        let next = lefts.findIndex((left) => left > strip.scrollLeft + 8);
+        if (strip.scrollLeft >= max - 4 || next === -1) next = 0;
+        if (next !== 0 && Math.min(lefts[next], max) - strip.scrollLeft < 8) next = 0;
         busy = true;
         clearTimeout(busyTimer);
         busyTimer = setTimeout(() => { busy = false; }, next === 0 ? 2000 : 1100);
@@ -120,11 +107,6 @@ document.querySelectorAll('.shots').forEach((strip) => {
     strip.addEventListener('mouseleave', () => { hovering = false; user(); });
     strip.addEventListener('focusin', () => { focused = true; clearTimeout(timer); });
     strip.addEventListener('focusout', () => { focused = false; user(); });
-    toggle.addEventListener('click', () => {
-        off = !off;
-        label();
-        if (off) clearTimeout(timer); else { lastUser = 0; schedule(STEP); }
-    });
     document.addEventListener('visibilitychange', () => schedule(STEP));
     new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
