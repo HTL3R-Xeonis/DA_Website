@@ -1,5 +1,5 @@
 /* ===== Ginnungagap: interaktive Übersicht (nur HTML und CSS) ===== */
-.arch-box { position: relative; }
+.arch-box { position: relative; max-width: 1000px; margin-inline: auto; }
 .arch-box > input { position: absolute; width: 1px; height: 1px; margin: -1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
 
 .arch {
