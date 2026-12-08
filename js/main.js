@@ -53,13 +53,13 @@ revealElements.forEach((element) => revealObserver.observe(element));
 
 /* Screenshot-Leiste: wandert von rechts nach links von Bild zu Bild. Sobald jemand die Leiste
    selbst bedient (Maus, Finger, Rad, Tastatur, Bildlaufleiste), bleibt sie stehen und läuft
-   erst nach 10 Sekunden ohne Eingabe weiter. Mit "reduzierte Bewegung" läuft sie nie von selbst. */
+   erst nach 5 Sekunden ohne Eingabe weiter. Mit "reduzierte Bewegung" läuft sie nie von selbst. */
 document.querySelectorAll('.shots').forEach((strip) => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduce.matches) return;
 
-    const STEP = 2200;
-    const IDLE = 10000;
+    const STEP = 2640;
+    const IDLE = 5000;
     let timer = null;
     let busyTimer = null;
     let busy = false;
@@ -112,4 +112,21 @@ document.querySelectorAll('.shots').forEach((strip) => {
         visible = entries[0].isIntersecting;
         if (visible) schedule(STEP); else clearTimeout(timer);
     }, { threshold: 0.3 }).observe(strip);
+});
+
+/* Architekturdiagramm: schon beim Darüberfahren mit der Maus auswählen (Klick, Touch und Tastatur
+   funktionieren weiter über die Radio-Buttons). Kurze Verzögerung, damit die Auswahl nicht
+   flackert, wenn die Maus nur quer über das Diagramm zum Text darunter fährt. */
+document.querySelectorAll('.arch-box').forEach((box) => {
+    box.querySelectorAll('.arch label[for]').forEach((label) => {
+        let timer = null;
+        label.addEventListener('mouseenter', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                const radio = document.getElementById(label.getAttribute('for'));
+                if (radio && !radio.checked) radio.checked = true;
+            }, 140);
+        });
+        label.addEventListener('mouseleave', () => clearTimeout(timer));
+    });
 });
